@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+
+.claude/settings.local.json
+*.log
+dist/
+build/
+coverage/
+.next/
+.vercel/
+.DS_Store
+node_modules/

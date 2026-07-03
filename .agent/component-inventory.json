@@ -1,0 +1,53 @@
+{
+  "_comment": "Configure this file per project. All agents and skills read paths and aliases from here.",
+  "_setup": {
+    "configured": false,
+    "instructions": "Set 'configured' to true once you have filled in designSystem.path and designSystem.alias (or confirmed your project has no design system). Agents check this field on startup and warn before proceeding if it is false.",
+    "requiredFields": [
+      "designSystem.alias (leave blank string if no design-system package exists)",
+      "designSystem.path (leave blank string if no design-system package exists)",
+      "shared.path",
+      "features.path"
+    ]
+  },
+  "designSystem": {
+    "path": "",
+    "alias": "",
+    "cssImportPattern": "",
+    "tokenPrefix": "",
+    "components": []
+  },
+  "shared": {
+    "path": "src/shared/components",
+    "components": [],
+    "promotionRule": "Only after two or more feature use cases and no business logic"
+  },
+  "features": {
+    "path": "src/features/*/components",
+    "components": []
+  },
+  "rules": {
+    "tokensOnly": true,
+    "noHardcodedSpacing": true,
+    "noHardcodedColor": true,
+    "noHardcodedTypography": true,
+    "noBusinessLogicInShared": true,
+    "cssImportsExplicit": true,
+    "importFromAlias": true
+  },
+  "docs": {
+    "componentInventory": "docs/components.md",
+    "designSystem": "docs/local-design-system.md",
+    "decisionLog": "docs/decision-log.md",
+    "componentDecisions": "docs/component-decisions.md"
+  },
+  "examples": {
+    "e-commerce-sandbox": {
+      "designSystem.path": "packages/ui/src/components",
+      "designSystem.alias": "@acme/ui",
+      "designSystem.cssImportPattern": "@acme/ui/components/{Component}/{Component}.css",
+      "designSystem.tokenPrefix": "--acme-",
+      "features.path": "src/surfaces/*/pages/*/components"
+    }
+  }
+}
