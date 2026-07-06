@@ -12,7 +12,7 @@ Three skills are available as slash commands. Read the corresponding SKILL.md be
 | `/react-component-governance` | `skills/react-component-governance/SKILL.md` | Steps 4–6 (component search, reuse, placement) |
 | `/ux-engineering-qa` | `skills/ux-engineering-qa/SKILL.md` | Steps 8–9 (QA review and docs checks) |
 
-To run the full pipeline: read `agents/ux-engineering-flow-agent.md` and follow the 10-step sequence.
+To run the full pipeline: read `agents/ux-engineering-flow-agent.md` and follow the Step 0–10 sequence.
 
 ## Setup check
 

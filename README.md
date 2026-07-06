@@ -9,48 +9,35 @@ This repo is not tied to any specific project. It provides reusable agents, skil
 The system starts by asking what context is available, then routes through five specialized agents and three skills to go from idea to delivery.
 
 ```mermaid
-flowchart LR
-    A[Product context\nJira · Figma · idea · audio · nothing] --> B[Context Brief]
-    B --> C[Component Governance]
-    C --> D[Implementation]
-    D --> E[QA & Accessibility]
-    E --> F[Docs & PR]
-```
+flowchart TB
+    START([Start task]) --> ASK{What context<br/>do we have?}
 
-```
-Start task
-    |
-    v
-Ask: do we have context?
-    |
-    v
-Context type --------------------------------------------.
-    |            |            |            |              |
-    v            v            v            v              v
-Structured    Text idea    Audio       Mixed          No context
-source                     explain.    sources
-    |            |            |            |              |
-    v            v            v            v              v
-Extract       Turn idea    Summarize   Merge +        Run discovery
-structured    into brief   transcript  detect          questions
-requirements               into brief  conflicts
-    |            |            |            |              |
-    '------------'------------'------------'--------------'
-                             |
-                             v
-                      Context Brief
-                             |
-                             v
-                      Classify work
-                             |
-                             v
-                   Component reuse scan
-                             |
-                             v
-                   Implementation plan
-                             |
-                             v
-              Build / QA / docs / commit or PR
+    ASK --> S1[Structured source<br/>Jira · Figma · Drive · GitHub]
+    ASK --> S2[Text idea]
+    ASK --> S3[Audio explanation]
+    ASK --> S4[Mixed sources]
+    ASK --> S5[No context]
+
+    S1 --> E1[Extract structured<br/>requirements]
+    S2 --> E2[Turn idea<br/>into brief]
+    S3 --> E3[Summarize transcript<br/>into brief]
+    S4 --> E4[Merge sources +<br/>detect conflicts]
+    S5 --> E5[Run discovery<br/>questions]
+
+    E1 --> BRIEF[Context Brief]
+    E2 --> BRIEF
+    E3 --> BRIEF
+    E4 --> BRIEF
+    E5 --> BRIEF
+
+    BRIEF --> CLASSIFY[Classify work]
+    CLASSIFY --> SCAN[Component reuse scan<br/>design system → shared → feature]
+    SCAN --> STRATEGY[Component strategy<br/>+ implementation plan]
+    STRATEGY --> IMPL[Implement UI]
+    IMPL --> QA{QA & accessibility<br/>review}
+    QA -->|BLOCKED<br/>max 3 cycles| IMPL
+    QA -->|APPROVE| DOCS[Update docs]
+    DOCS --> DELIVER([Commit or PR])
 ```
 
 A typed idea or spoken explanation is a first-class input — not "missing documentation." No Jira, Figma, or Drive is required to start.
@@ -60,6 +47,16 @@ A typed idea or spoken explanation is a first-class input — not "missing docum
 AI coding tools can generate UI quickly, but without product context, component governance, accessibility checks, and delivery rules, they often create duplicated components, inconsistent patterns, and fragile code.
 
 UX Engineering Flow adds the missing human-centered layer: structured context intake, reuse decisions, accessibility QA, and documentation before delivery. The result is UI that fits the design system, passes accessibility review, and arrives with a clean PR — not a prototype that needs a second pass to be production-ready.
+
+## Documentation
+
+| Document | What it shows |
+|---|---|
+| [Case study: AR analytics dashboard](docs/case-study-ar-analytics.md) | The full flow applied to a real feature — from a rough spoken idea to a delivered dashboard |
+| [Worked example: filter bar](examples/filter-bar/README.md) | Step-by-step walkthrough of the pipeline, idea to PR |
+| [Orchestrator spec](agents/ux-engineering-flow-agent.md) | The complete Step 0–10 pipeline, gates, and error handling |
+| [Master contract](.agent/ux-engineering-flow.md) | The rules every agent must follow when operating in a repo |
+| [Component decision log](docs/component-decisions.md) | Decision record template — one entry per component created |
 
 ## Quick Start
 
@@ -169,6 +166,9 @@ ux-engineering-flow-agent
   ux-engineering-flow.md          # Contract for any AI agent operating in the repo
   component-inventory.json        # Machine-readable component registry and rules
 
+.claude/
+  settings.local.json             # Claude Code permissions (incl. Figma MCP tools)
+
 .github/
   pull_request_template.md        # Standard PR template
 
@@ -193,6 +193,7 @@ templates/
     qa-scripts.json               # Required package.json scripts
 
 docs/
+  case-study-ar-analytics.md      # Case study — AR analytics dashboard, idea to delivery
   component-decisions.md          # Decision record for every component
 
 scripts/
@@ -201,6 +202,9 @@ scripts/
 
 examples/
   filter-bar/README.md            # Full worked example — idea to PR
+
+CLAUDE.md                         # Claude Code entry point for this repo
+LICENSE                           # MIT
 ```
 
 ## Usage
@@ -276,7 +280,7 @@ pwsh scripts/setup.ps1 -TargetRepo C:\path\to\your-repo
 
 The script copies all required files and optionally walks you through configuring `component-inventory.json`.
 
-### 2. Manual install (alternative)
+### 1b. Manual install (alternative to the script)
 
 Copy the following into your project:
 
@@ -363,3 +367,7 @@ Ensure your `package.json` includes lint and build scripts (the agents use these
   "features": { "path": "apps/web/src/features/*/components" }
 }
 ```
+
+## License
+
+[MIT](LICENSE) © Maria-Jesus Huaccha. Use it, adapt it, build on it — just keep the copyright notice.
